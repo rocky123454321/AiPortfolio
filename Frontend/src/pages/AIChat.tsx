@@ -64,9 +64,12 @@ setInput(text)
 </p>
         
         <div className="flex flex-col items-start gap-4">
-          <button onClick={()=> handleSuggest("Who are you?")} className="text-gray-700 hover:text-black text-lg font-normal transition-colors duration-200">
-            Who are you?
-          </button>
+          <button
+  onClick={() => handleSuggest("Send me the whole project that you have")}
+  className="text-gray-700 hover:text-black text-lg font-normal transition-colors duration-200"
+>
+  Send me the whole project that you have
+</button>
           
           <button onClick={()=> handleSuggest("Show your skills")} className="text-gray-700 hover:text-black text-lg font-normal transition-colors duration-200">
             Show your skills

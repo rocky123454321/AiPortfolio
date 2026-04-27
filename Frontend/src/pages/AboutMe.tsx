@@ -74,7 +74,7 @@ const AboutMe = () => {
           { label: "Total Projects", value: "15+", icon: <Info size={14}/> },
           { label: "Tech Stack", value: "MERN", icon: <Info size={14}/> },
           { label: "Experience", value: "1 Year", icon: <Info size={14}/> },
-          { label: "Success Rate", value: "100%", icon: <Info size={14}/> },
+          { label: "Success Rate", value: "99%", icon: <Info size={14}/> },
         ].map((stat, i) => (
           <div key={i} className="p-6 border border-gray-100 rounded-xl bg-white relative">
             <div className="flex justify-between items-center text-gray-400 mb-6">
