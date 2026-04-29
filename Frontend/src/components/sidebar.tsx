@@ -4,6 +4,7 @@ import {
   Search, Bell, MessageSquare, User, 
   Briefcase, Globe, Settings, Share2, PanelLeftClose 
 } from 'lucide-react';
+import { useAuthStore } from '../stores/useAuthStore';
 
 const Sidebar = () => {
   const menuItems = [
@@ -18,7 +19,7 @@ const Sidebar = () => {
 
   const location = useLocation();
   const [open, setOpen] = useState(true);
-
+  const { user } = useAuthStore();
   const handleToggleSideBar = () => {
     setOpen(!open);
   };
@@ -122,13 +123,21 @@ const Sidebar = () => {
           </div>
           {open && (
             <div className="overflow-hidden">
-              <p className="text-sm font-bold text-gray-800 truncate">Olivia Rhye</p>
+             {user ? (
+  <div>
+    <p>{user.name}</p>
+  </div>
+) : (
+  <div>
+    <p>Guest</p>
+  </div>
+)}
               <p className="text-xs text-gray-500 uppercase tracking-tight">client</p>
             </div>
           )}
           {!open && (
             <div className="absolute left-full ml-4 px-2 py-1 bg-gray-900 text-white text-xs rounded opacity-0 group-hover:opacity-100 transition-opacity z-50 pointer-events-none whitespace-nowrap">
-              Olivia Rhye
+            {user.name}
             </div>
           )}
         </div>

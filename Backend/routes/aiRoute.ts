@@ -9,7 +9,7 @@ import {
 
 const router = Router();
 
-router.get("/chats",   Chats);
+router.post("/chats",   Chats);
 router.get("/about",   About);
 router.get("/projects",   Projects);
 router.get("/community",   Community);
