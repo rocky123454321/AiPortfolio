@@ -1,4 +1,5 @@
-import React from 'react';
+import React  from 'react';
+import { useNavigate } from 'react-router-dom';
 import { 
   PlusSquare, Radio, MessageCircle, Share2, 
   Info, BarChart3, MessageSquare, Users, 
@@ -6,6 +7,7 @@ import {
 } from 'lucide-react';
 
 const AboutMe = () => {
+  const navigate = useNavigate()
   return (
     <div className="p-8 bg-white min-h-screen font-sans text-gray-900">
       
@@ -61,7 +63,7 @@ const AboutMe = () => {
             <button className="bg-[#D94E28] text-white px-6 py-2 rounded-lg font-semibold hover:bg-[#BF3F1D] transition-colors">
               Contact Me
             </button>
-            <button className="text-orange-600 font-semibold hover:underline text-sm">
+            <button onClick={()=> navigate('/projects')} className="text-orange-600 font-semibold hover:underline text-sm">
               View Projects
             </button>
           </div>

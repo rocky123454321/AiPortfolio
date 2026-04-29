@@ -1,7 +1,7 @@
 import mongoose from "mongoose"; // <--- DAGDAGAN MO ITO
 import type { Response } from "express";
-import type { AuthRequest } from "../middleware/authMiddleware.js";
-import Post from "../model/postModel.js";
+import type { AuthRequest } from "../middlewares/Authmiddleware.js"; // plural, capital A
+import Post from "../model/postModel.js";    
 import { getIO } from "../socket.js";
 
 // GET /community/posts
@@ -30,11 +30,17 @@ export const createPost = async (req: AuthRequest, res: Response): Promise<void>
         const { content } = req.body;
         const image = req.file ? `/uploads/${req.file.filename}` : undefined;
 
+        // ← DAGDAG ITO para makita kung may kulang
+        console.log("REQ BODY:", req.body);
+        console.log("REQ FILE:", req.file);
+        console.log("USER ID:", req.userId);
+        console.log("USER NAME:", req.userName);
+        console.log("USER PROFILE:", req.userProfile);
+
         if (!content?.trim()) {
             res.status(400).json({ message: "Content is required." });
             return;
         }
-
         const post = await Post.create({
             user: req.userId,
             name: req.userName,
@@ -47,9 +53,10 @@ export const createPost = async (req: AuthRequest, res: Response): Promise<void>
 
         getIO().emit("new_post", post);
         res.status(201).json(post);
-    } catch {
-        res.status(500).json({ message: "Failed to create post." });
-    }
+   } catch (error: any) {
+    console.error("CREATE_POST ERROR:", error.message);
+    res.status(500).json({ message: "Failed to create post.", error: error.message });
+}
 };
 
 // POST /community/posts/:id/like
