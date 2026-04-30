@@ -5,7 +5,7 @@ const Projects = () => {
   const [activeCategory, setActiveCategory] = useState('Programming');
 
   const categories = ['Programming', 'Video Editing', 'Digital Arts'];
-
+//
   const projectData = [
     {
       id: 1,
