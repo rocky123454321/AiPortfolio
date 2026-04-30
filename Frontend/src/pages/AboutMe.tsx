@@ -1,13 +1,14 @@
-import React  from 'react';
+import React ,{useState} from 'react';
 import { useNavigate } from 'react-router-dom';
 import { 
   PlusSquare, Radio, MessageCircle, Share2, 
   Info, BarChart3, MessageSquare, Users, 
   Zap, Flag, ArrowRight, Globe, User, Mail
 } from 'lucide-react';
-
+import Contact from '../components/Contact.js'
 const AboutMe = () => {
   const navigate = useNavigate()
+  const [contactOpen , setcontactOpen] = useState(false)
   return (
     <div className="p-8 bg-white min-h-screen font-sans text-gray-900">
       
@@ -60,7 +61,7 @@ const AboutMe = () => {
             complex backend logic and beautiful, user-centric interfaces.
           </p>
           <div className="flex items-center gap-6">
-            <button className="bg-[#D94E28] text-white px-6 py-2 rounded-lg font-semibold hover:bg-[#BF3F1D] transition-colors">
+            <button onClick={()=>setcontactOpen(!contactOpen) } className="bg-[#D94E28] text-white px-6 py-2 rounded-lg font-semibold hover:bg-[#BF3F1D] transition-colors">
               Contact Me
             </button>
             <button onClick={()=> navigate('/projects')} className="text-orange-600 font-semibold hover:underline text-sm">
@@ -69,7 +70,7 @@ const AboutMe = () => {
           </div>
         </div>
       </div>
-
+ {contactOpen && <Contact onClose={() => setcontactOpen(false)} />}
       {/* Statistics Cards */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-10">
         {[
