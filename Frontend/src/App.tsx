@@ -12,19 +12,19 @@ import Integration from "./pages/Integration";
 
 export default function App() {
   return (
-    <div className="flex h-screen w-full overflow-hidden">
+    <div className="flex h-screen w-full overflow-hidden bg-white">
 
-      {/* SIDEBAR */}
+      {/* SIDEBAR - Fixed or Relative via its own component */}
       <Sidebar />
 
-      {/* RIGHT SIDE */}
-      <div className="flex flex-col flex-1">
+      {/* RIGHT SIDE CONTAINER */}
+      <div className="flex flex-col flex-1 min-w-0 h-full">
 
-        {/* TOP NAVBAR */}
+        {/* TOP NAVBAR - Fixed at 52px */}
         <Topnavbar />
 
-        {/* PAGE CONTENT */}
-        <div className="flex-1 overflow-y-auto  bg-gray-50">
+        {/* PAGE CONTENT - Removed overflow-y-auto to let Chatpage handle its own scrolling */}
+        <div className="flex-1 relative">
           <Routes>
             <Route path="/" element={<AIChat />} />
             <Route path="/about" element={<AboutMe />} />

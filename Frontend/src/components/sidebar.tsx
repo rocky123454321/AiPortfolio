@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom'; // Inayos ang import
+import profile from '../assets/profile.png'
 import { 
   Search, Bell, MessageSquare, User, 
   Briefcase, Globe, Settings, Share2, PanelLeftClose 
@@ -14,7 +15,7 @@ const Sidebar = () => {
     { icon: <Globe size={20} />, label: 'Community', path: "/community" },
     { icon: <MessageSquare size={20} />, label: 'Services', path: "/services" },
     { icon: <Settings size={20} />, label: 'Settings', path: "/settings" },
-    { icon: <Share2 size={20} />, label: 'Integration', path: "/integration" },
+    { icon: <Share2 size={20} />, label: 'Tools', path: "/integration" },
   ];
 
   const location = useLocation();
@@ -115,7 +116,7 @@ const Sidebar = () => {
         <div className="relative flex items-center gap-3 group cursor-pointer">
           <div className="relative flex-shrink-0">
             <img 
-              src="https://api.dicebear.com/7.x/avataaars/svg?seed=Olivia" 
+              src={profile}
               alt="Avatar" 
               className="w-10 h-10 rounded-full object-cover bg-gray-200"
             />
